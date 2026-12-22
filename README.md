@@ -26,4 +26,5 @@ python3 -m unittest discover -s tests          # full suite, incl. 63 spine-spec
 
 - Deploying into an agency: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 - Architecture, routing, limiters, review log: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- Phinite graphs and tools: [phinite/README.md](phinite/README.md)
 - Repo rules: [AGENTS.md](AGENTS.md) · agents: [agents/](agents/) · commands: [commands/](commands/) · hook: [hooks/](hooks/)
