@@ -1,0 +1,33 @@
+{
+  "trigger_type": "ticket",
+  "ticket": {
+    "ticket_id": "D2-CLAIM-1",
+    "type": "CLAIM",
+    "risk_state": "NJ",
+    "insured_name": "SAMPLE Lawn LLC",
+    "line": "GL",
+    "date_of_loss": "2026-12-18",
+    "description": "Visitor slipped on a walkway after a crew visit",
+    "injury": false,
+    "estimated_loss": null,
+    "policies": [
+      {
+        "line": "GL",
+        "carrier": "Sample Mutual (fictional)",
+        "policy_number": "SAMPLE-GL-1",
+        "effective": "2026-07-01",
+        "expiration": "2027-07-01",
+        "exclusions": [
+          "Snow and ice removal operations exclusion"
+        ]
+      },
+      {
+        "line": "AUTO",
+        "carrier": "Example Casualty (fictional)",
+        "policy_number": "SAMPLE-AU-1",
+        "effective": "2026-07-01",
+        "expiration": "2027-07-01"
+      }
+    ]
+  }
+}

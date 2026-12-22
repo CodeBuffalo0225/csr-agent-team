@@ -1,0 +1,23 @@
+{
+  "trigger_type": "ticket",
+  "ticket": {
+    "ticket_id": "D2-RENEWAL-1",
+    "type": "RENEWAL",
+    "risk_state": "NJ",
+    "policy_number": "SAMPLE-GL-1",
+    "line": "GL",
+    "carrier": "Sample Mutual (fictional)",
+    "expiration": "2027-01-31",
+    "renewal_on_file": false,
+    "renewal_rate_change_pct": 12,
+    "nonrenewal_notice": false,
+    "loss_runs": {
+      "claims_5yr": 1,
+      "largest_loss": 2100,
+      "loss_ratio": 0.2,
+      "open_claims": false,
+      "valued_as_of": "2026-12-01",
+      "confirmed_by": "Sample CSR"
+    }
+  }
+}

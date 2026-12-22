@@ -1,0 +1,10 @@
+{
+  "trigger_type": "ticket",
+  "ticket": {
+    "ticket_id": "D2-STATUS-1",
+    "type": "SERVICE",
+    "risk_state": "NJ",
+    "action": "TICKET_STATUS",
+    "client_message": "What is the status of my certificate?"
+  }
+}

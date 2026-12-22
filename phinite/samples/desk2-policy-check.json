@@ -1,0 +1,64 @@
+{
+  "trigger_type": "ticket",
+  "ticket": {
+    "ticket_id": "D2-POLICY-1",
+    "type": "POLICY_CHECK",
+    "risk_state": "NJ",
+    "policy_number": "SAMPLE-GL-2",
+    "proposal": {
+      "line": "GL",
+      "carrier": "Sample Mutual (fictional)",
+      "effective": "2026-11-15",
+      "expiration": "2027-11-15",
+      "premium": 8900,
+      "limits": {
+        "each_occurrence": 1000000,
+        "general_aggregate": 2000000,
+        "products_completed_ops_aggregate": 2000000,
+        "personal_advertising_injury": 1000000
+      },
+      "deductibles": {
+        "bodily_injury_property_damage": 1000
+      },
+      "forms": [
+        "CG 00 01 Commercial General Liability Coverage Form",
+        "CG 20 10 Additional Insured - Owners, Lessees or Contractors"
+      ],
+      "endorsements": [
+        "Blanket additional insured where required by written contract"
+      ],
+      "exclusions": [
+        "CG 21 49 Total Pollution Exclusion Endorsement",
+        "Snow and ice removal operations exclusion"
+      ]
+    },
+    "issued": {
+      "line": "GL",
+      "carrier": "Sample Mutual (fictional)",
+      "effective": "2026-11-15",
+      "expiration": "2027-11-15",
+      "premium": 8900,
+      "limits": {
+        "each_occurrence": 1000000,
+        "general_aggregate": 1000000,
+        "products_completed_ops_aggregate": 2000000,
+        "personal_advertising_injury": 1000000
+      },
+      "deductibles": {
+        "bodily_injury_property_damage": 1000
+      },
+      "forms": [
+        "CG 00 01 Commercial General Liability Coverage Form",
+        "CG 20 10 Additional Insured - Owners, Lessees or Contractors"
+      ],
+      "endorsements": [
+        "Blanket additional insured where required by written contract"
+      ],
+      "exclusions": [
+        "CG 21 49 Total Pollution Exclusion Endorsement",
+        "Snow and ice removal operations exclusion",
+        "CG 22 94 Damage to Work Performed by Subcontractors"
+      ]
+    }
+  }
+}
