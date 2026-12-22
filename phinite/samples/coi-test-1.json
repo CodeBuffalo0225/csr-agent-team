@@ -1,0 +1,96 @@
+{
+  "ticket_id": "TEST-1",
+  "type": "COI",
+  "received": "2026-12-21T15:00:00Z",
+  "account": {
+    "insured_name": "SAMPLE Meadowlands Lawn & Snow LLC",
+    "dba": null,
+    "fein": "12-3456789",
+    "entity_type": "LLC",
+    "naics": "561730",
+    "description_of_operations": "Commercial landscaping and lawn maintenance.",
+    "years_in_business": 9,
+    "mailing_address": {
+      "street": "1 Riverside Ave",
+      "city": "Lyndhurst",
+      "state": "NJ",
+      "zip": "07071"
+    },
+    "locations": [
+      {
+        "street": "1 Riverside Ave",
+        "city": "Lyndhurst",
+        "state": "NJ",
+        "zip": "07071"
+      }
+    ],
+    "annual_revenue": 1850000,
+    "payroll": 640000,
+    "employees": 14,
+    "contact": {
+      "name": "Dana Sample",
+      "email": "dana@example.com",
+      "phone": "201-555-0142"
+    },
+    "drivers": [],
+    "vehicles": [],
+    "property_schedule": [],
+    "prior_policies": [
+      {
+        "line": "GL",
+        "carrier": "Sample Mutual (fictional)",
+        "policy_number": "SMGL-2026-0187",
+        "effective": "2026-07-01",
+        "expiration": "2027-07-01",
+        "premium": 8400,
+        "renewal_rate_change_pct": 6,
+        "nonrenewal_notice": false,
+        "dec_page": {
+          "limits": {
+            "each_occurrence": 1000000,
+            "general_aggregate": 2000000,
+            "products_completed_ops_aggregate": 2000000,
+            "personal_advertising_injury": 1000000
+          },
+          "deductibles": {
+            "bodily_injury_property_damage": 1000
+          },
+          "forms": [
+            "CG 00 01 Commercial General Liability Coverage Form",
+            "CG 20 10 Additional Insured - Owners, Lessees or Contractors"
+          ],
+          "endorsements": [
+            "Blanket additional insured where required by written contract"
+          ],
+          "exclusions": [
+            "CG 21 49 Total Pollution Exclusion Endorsement",
+            "Snow and ice removal operations exclusion"
+          ]
+        }
+      }
+    ],
+    "loss_runs": []
+  },
+  "request": {
+    "holder_name": "SAMPLE Harborview Property Management",
+    "holder_address": {
+      "street": "100 Example Plaza",
+      "city": "Rutherford",
+      "state": "NJ",
+      "zip": "07070"
+    },
+    "lines": [
+      "GL"
+    ],
+    "description": "Landscape maintenance at 100 Example Plaza",
+    "project_type": "commercial",
+    "requirements": {
+      "limits": {
+        "GL.each_occurrence": 1000000
+      },
+      "additional_insured": true,
+      "waiver_of_subrogation": false,
+      "primary_noncontributory": false
+    }
+  }
+}

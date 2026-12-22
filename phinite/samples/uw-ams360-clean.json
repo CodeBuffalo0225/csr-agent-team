@@ -1,0 +1,84 @@
+{
+  "ticket_id": "AMS-1",
+  "ams": {
+    "system": "ams360",
+    "map_confirmed_by": "sample",
+    "field_map": {
+      "client_number": "customer.number",
+      "naics": "customer.naics",
+      "state": "customer.state",
+      "described_operations": "customer.operations"
+    },
+    "record": {
+      "customer": {
+        "number": "5521",
+        "naics": "561730",
+        "state": "NJ",
+        "operations": "Lawn mowing, hedge trimming, planting and seasonal yard cleanup for homes and small offices"
+      }
+    }
+  },
+  "csr_facts": {
+    "business_class": "Landscaping services",
+    "annual_revenue": 1850000,
+    "years_in_business": 9,
+    "nonrenewed_or_cancelled": false,
+    "coverage_lapse": false,
+    "mixed_use": false
+  },
+  "line": "GL",
+  "loss_runs": {
+    "claims_5yr": 1,
+    "largest_loss": 2100,
+    "loss_ratio": 0.2,
+    "open_claims": false,
+    "confirmed_by": "Sample CSR"
+  },
+  "carriers": [
+    {
+      "carrier": "Sample Retail A",
+      "kind": "carrier",
+      "admitted": true,
+      "appointed": true,
+      "line": "GL",
+      "states": [
+        "NJ"
+      ],
+      "naics_prefixes": [
+        "5617"
+      ],
+      "am_best": "A",
+      "observed": "2026-12-01",
+      "confirmed_by": "sample",
+      "preferred_rank": 1
+    },
+    {
+      "carrier": "Sample Wholesale B",
+      "kind": "wholesaler",
+      "admitted": false,
+      "appointed": true,
+      "line": "GL",
+      "states": [
+        "NJ"
+      ],
+      "naics_prefixes": [
+        "*"
+      ],
+      "am_best": "A",
+      "observed": "2026-12-01",
+      "confirmed_by": "sample"
+    }
+  ],
+  "acord_forms": [
+    {
+      "form": "ACORD 125",
+      "complete": true,
+      "signed_by_applicant": true
+    },
+    {
+      "form": "ACORD 126",
+      "complete": true,
+      "signed_by_applicant": true
+    }
+  ]
+}

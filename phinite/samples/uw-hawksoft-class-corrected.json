@@ -1,0 +1,101 @@
+{
+  "ticket_id": "CASE-1B",
+  "ams": {
+    "system": "hawksoft",
+    "record": {
+      "ClientNumber": 1042,
+      "Details": {
+        "CompanyName": "SAMPLE Lawn and Roof LLC",
+        "NAICS": "561730",
+        "PhysicalAddress": {
+          "State": "NJ"
+        }
+      },
+      "People": [],
+      "Contacts": [],
+      "Claims": [
+        {
+          "LossDate": "2024-03-02T00:00:00",
+          "LossAmount": 2100,
+          "ClaimStatus": "Closed",
+          "Deleted": false
+        }
+      ],
+      "Policies": [
+        {
+          "Locations": [
+            {
+              "Underwriting": {
+                "DescOfOperations": "Tear-off and replacement of residential shingle roofs, plus occasional lawn mowing"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "csr_facts": {
+    "business_class": "Roofing contractors",
+    "annual_revenue": 1850000,
+    "years_in_business": 9,
+    "nonrenewed_or_cancelled": false,
+    "coverage_lapse": false,
+    "mixed_use": false,
+    "class_confirmed_by_ae": "238160"
+  },
+  "line": "GL",
+  "loss_runs": {
+    "claims_5yr": 1,
+    "largest_loss": 2100,
+    "loss_ratio": 0.2,
+    "open_claims": false,
+    "confirmed_by": "Sample CSR"
+  },
+  "carriers": [
+    {
+      "carrier": "Sample Retail A",
+      "kind": "carrier",
+      "admitted": true,
+      "appointed": true,
+      "line": "GL",
+      "states": [
+        "NJ"
+      ],
+      "naics_prefixes": [
+        "5617"
+      ],
+      "am_best": "A",
+      "observed": "2026-12-01",
+      "confirmed_by": "sample",
+      "preferred_rank": 1
+    },
+    {
+      "carrier": "Sample Wholesale B",
+      "kind": "wholesaler",
+      "admitted": false,
+      "appointed": true,
+      "line": "GL",
+      "states": [
+        "NJ"
+      ],
+      "naics_prefixes": [
+        "*"
+      ],
+      "am_best": "A",
+      "observed": "2026-12-01",
+      "confirmed_by": "sample"
+    }
+  ],
+  "acord_forms": [
+    {
+      "form": "ACORD 125",
+      "complete": true,
+      "signed_by_applicant": true
+    },
+    {
+      "form": "ACORD 126",
+      "complete": true,
+      "signed_by_applicant": true
+    }
+  ]
+}

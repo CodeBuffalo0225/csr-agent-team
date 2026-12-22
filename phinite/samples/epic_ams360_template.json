@@ -1,0 +1,38 @@
+{
+  "ticket_id": "UW-1001",
+  "line": "GL",
+  "ams": {
+    "system": "applied_epic",
+    "map_confirmed_by": "PERSON WHO CHECKED THE MAP",
+    "field_map": {
+      "naics": "YOUR COLUMN OR FIELD NAME",
+      "state": "YOUR COLUMN OR FIELD NAME",
+      "business_class": "YOUR COLUMN OR FIELD NAME",
+      "described_operations": "YOUR COLUMN OR FIELD NAME",
+      "annual_revenue": "YOUR COLUMN OR FIELD NAME",
+      "client_number": "YOUR COLUMN OR FIELD NAME",
+      "business_start_date": "YOUR COLUMN OR FIELD NAME"
+    },
+    "record": {
+      "YOUR COLUMN OR FIELD NAME": "one client record goes here"
+    }
+  },
+  "csr_facts": {
+    "business_class": "",
+    "annual_revenue": null,
+    "years_in_business": null,
+    "nonrenewed_or_cancelled": null,
+    "coverage_lapse": null,
+    "mixed_use": null
+  },
+  "loss_runs": {
+    "claims_5yr": null,
+    "largest_loss": null,
+    "loss_ratio": null,
+    "open_claims": null,
+    "confirmed_by": ""
+  },
+  "carriers": [],
+  "declinations": [],
+  "acord_forms": []
+}

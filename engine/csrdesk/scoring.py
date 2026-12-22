@@ -72,9 +72,13 @@ def admit(items: Iterable[dict], floor: float, cap: int) -> list:
 
 # ── Loss history ──────────────────────────────────────────────────────────────
 
+def large_loss_limit(line: str) -> int:
+    return thresholds.LARGE_LOSS_USD_BY_LINE.get(line, thresholds.LARGE_LOSS_USD)
+
+
 def loss_summary(loss_runs: list, premiums: dict) -> dict:
     """Per line: claim count, open count, paid, reserved, incurred (paid + reserved), large losses
-    (incurred >= LARGE_LOSS_USD), and a loss ratio over the loss-run window when the premium for the
+    (incurred >= large_loss_limit(line)), and a loss ratio over the loss-run window when the premium for the
     same window is known. Unknown premium -> loss_ratio None (never 0: an unknown is not a benign
     value). `premiums` is {line: total premium over the window}."""
     out: dict = {}
@@ -91,7 +95,7 @@ def loss_summary(loss_runs: list, premiums: dict) -> dict:
             s["paid"] += float(c["paid"])
             s["reserved"] += float(c["reserved"])
             s["incurred"] += incurred
-            if incurred >= thresholds.LARGE_LOSS_USD:
+            if incurred >= large_loss_limit(line):
                 s["large_losses"].append({"date_of_loss": c["date_of_loss"], "incurred": incurred,
                                           "status": c["status"], "description": c["description"]})
     for line, s in out.items():

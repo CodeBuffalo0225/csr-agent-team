@@ -2,7 +2,7 @@
 
 if/else, first match wins:
   no policy for the line in force on the date of loss   -> escalate (coverage question; never "not covered" to the client)
-  injury, or estimated loss >= CLAIM_URGENT_USD          -> URGENT: FNOL drafted, AE paged now
+  injury, estimate unknown or >= CLAIM_URGENT_USD        -> URGENT: FNOL drafted, AE paged now
   reported > LATE_NOTICE_DAYS after the loss             -> late-notice flag on the FNOL; AE reviews before submission
   otherwise                                              -> FNOL drafted, AE approves submission
 
@@ -44,7 +44,7 @@ def run(ctx: Ctx) -> dict:
                       messages=notify, escalate=f"loss on {r['date_of_loss']} has no {r['line']} policy in force: AE handles, client is not told 'not covered'")
     est = r.get("estimated_amount")
     estimate_known = est is not None
-    urgent = r["injury"] or (est is not None and est >= thresholds.CLAIM_URGENT_USD)
+    urgent = r["injury"] or not estimate_known or est >= thresholds.CLAIM_URGENT_USD   # unknown is never a low amount
     late = lag > thresholds.LATE_NOTICE_DAYS
     urgency = "URGENT" if urgent else ("LATE_NOTICE" if late else "ROUTINE")
     form = FNOL_FORM.get(r["line"], "carrier loss notice")
@@ -66,4 +66,5 @@ def run(ctx: Ctx) -> dict:
                   messages=notify,
                   drafts=[draft("fnol", f"{pol['carrier']} claims", f"FNOL - {a['insured_name']} - {r['date_of_loss']}",
                                 body, "file_claim", allowed)],
-                  escalate=("injury reported" if r["injury"] else f"estimated loss {money(est)}") if urgent else None)
+                  escalate=("injury reported" if r["injury"] else f"estimated loss {money(est)}" if estimate_known
+                            else "estimated loss unknown") if urgent else None)
