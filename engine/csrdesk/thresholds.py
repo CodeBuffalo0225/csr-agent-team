@@ -33,7 +33,7 @@ LOSS_RUN_MAX_AGE_DAYS = 90               # a loss run valued longer ago than thi
 LARGE_LOSS_USD = 25_000                  # a single claim at or above this is called out to the AE
 
 # ── Claims (CSR 7) ────────────────────────────────────────────────────────────
-CLAIM_URGENT_USD = 25_000                # estimated loss at or above this goes to the AE as URGENT
+CLAIM_URGENT_USD = 10_000                # estimated loss at or above this goes to the AE as URGENT
 
 # ── Market (CSR 4) ────────────────────────────────────────────────────────────
 MARKET_CAP = 5                           # carriers on one submission list

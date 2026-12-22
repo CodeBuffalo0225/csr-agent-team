@@ -56,7 +56,6 @@ two capture variables, pick them in Jev, then delete the agent.
 ## Known gaps
 
 - `WHOLESALE_ONLY_NAICS` is empty and every carrier in `samples/` is made up.
-- The router treats a loss of $10,000 or more as urgent. The engine's `CLAIM_URGENT_USD` is still 25,000.
 - `class_confirmed_by_ae` and the router's licence check trust what they are given. They need a real AE login.
 - Limits copied from `thresholds.py` are checked by `tests/test_phinite.py`.
 

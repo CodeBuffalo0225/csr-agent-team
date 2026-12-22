@@ -243,6 +243,13 @@ class RenewalsAndClaims(unittest.TestCase):
         self.assertEqual(r["drafts"][0]["release_tool"], "file_claim")
         self.assertEqual({m["to"] for m in r["messages"]}, {"CSR6", "CSR2", "CSR8"})
 
+    def test_claim_of_10k_or_more_is_urgent_without_injury(self):
+        for amount, want in ((9_999, "ROUTINE"), (10_000, "URGENT")):
+            with self.subTest(amount):
+                t = edit(ticket("claim.json"), lambda t: t["request"].update(injury=False, estimated_amount=amount))
+                r, _ = run(claimsdesk.run, t)
+                self.assertEqual(r["findings"]["urgency"], want)
+
     def test_late_notice_and_no_policy(self):
         late = edit(ticket("claim.json"), lambda t: t["request"].update(injury=False, estimated_amount=4000, date_of_loss="2026-08-01"))
         r, _ = run(claimsdesk.run, late)
