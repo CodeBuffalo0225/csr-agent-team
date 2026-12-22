@@ -9,6 +9,7 @@ Per line, in code:
 
 Required years = LOSS_RUN_YEARS, or years in business if fewer. Most carriers release loss runs only
 with the insured's signed authorization, so every request draft is paired with an LOA ask to CSR 5.
+A large loss (thresholds.LARGE_LOSS_USD, lower for commercial auto) goes to the AE in the packet; the ticket keeps moving.
 The arithmetic (incurred, loss ratio, large losses) is scoring.loss_summary; no prose computes it.
 """
 from __future__ import annotations
@@ -123,9 +124,11 @@ def run(ctx: Ctx) -> dict:
                 windowed.append(dict(r, claims=[c for c in r["claims"] if d(c["date_of_loss"]) >= start]))
     summary_by_line = scoring.loss_summary(windowed, premiums)
     large = [dict(l, line=line) for line, s in summary_by_line.items() for l in s["large_losses"]]
+    big = "; ".join(f"{line}: {len(s['large_losses'])} loss(es) at or above {money(scoring.large_loss_limit(line))}"
+                    for line, s in summary_by_line.items() if s["large_losses"])
     if large:
         msgs.append(message("CSR2", "CSR4", "NOTIFY", tid, "large loss on file",
-                            f"{len(large)} loss(es) at or above {money(thresholds.LARGE_LOSS_USD)}: markets need the narrative."))
+                            f"{big}: markets need the narrative."))
 
     pending = [l for l, v in per_line.items() if v["status"] in ("stale", "missing", "short_history", "prior_unknown")]
     parts = [f"{l} {v['status']}" for l, v in per_line.items()]
@@ -133,4 +136,5 @@ def run(ctx: Ctx) -> dict:
     return result("CSR2", "loss_runs", "needs_data" if pending else "done", summary,
                   findings={"per_line": per_line, "loss_summary": summary_by_line, "large_losses": large,
                             "pending_lines": pending, "years_required": years},
-                  messages=msgs, drafts=drafts)
+                  messages=msgs, drafts=drafts,
+                  escalate=f"large loss on the loss runs, AE reviews the risk: {big}" if large else None)

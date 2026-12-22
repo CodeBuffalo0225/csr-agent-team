@@ -53,7 +53,7 @@ flowchart TD
     SQ -->|policy question| C9s[CSR 9 + CSR 10] --> C8
     SQ -->|name change| ESC
 
-    C7 --> CU{injury or ≥ $10k<br/>or no policy?}
+    C7 --> CU{injury, ≥ $10k or unknown<br/>or no policy?}
     CU -->|yes| ESC
     CU -->|no| C10l[CSR 10 loss facts] --> C8
     ESC[[FAST LANE: escalation]] --> C8
@@ -84,12 +84,12 @@ teams loop forever. "All in communication" here means everyone can talk; one pla
 | # | Agent | Owns | Engine does (code) | Model does (subagent) |
 |---|---|---|---|---|
 | 1 | Intake | quote inquiries | completeness per line (`REQUIRED_BY_LINE`), blocking vs non-blocking gaps, ACORD form map, umbrella underlying check | turn an email into a ticket; propose NAICS from the description |
-| 2 | Loss runs | loss history | status per line (current / stale >90d / short of 5 policy terms / missing / new venture / new line), incurred, loss ratio (only when premium covers the window), large losses ≥ $25k, carrier request letters + LOA ask | transcribe carrier loss-run PDFs |
+| 2 | Loss runs | loss history | status per line (current / stale >90d / short of 5 policy terms / missing / new venture / new line), incurred, loss ratio (only when premium covers the window), large losses → AE (≥ $10k; commercial auto ≥ $1k) ≥ $25k, carrier request letters + LOA ask | transcribe carrier loss-run PDFs |
 | 3 | COI & ACORD | certificates, applications | COI gates in order (policy in force → dec reviewed → no HIGH gap → no CRITICAL exclusion), ACORD 25 field set with AI/WOS = Y only where endorsed; ACORD 125/126/127/129/130/131/140 field sets | map field sets into the agency's licensed forms/AMS |
 | 4 | Market | carrier research, go-to-market | hard filters from the agency appetite file (line, state, NAICS, revenue band, AM Best ≥ A-, verified ≤ 365 days), weighted total, floor 60, cap 5 | five 0-5 judgments per eligible carrier, cited |
 | 5 | Client desk | everything the client sees or supplies | VIN check digit → NHTSA decode → ISO size class (unresolved if the GVW band straddles a class); Census geocode; one consolidated, deduped request (max 3); renewal notice; service-change if/else | wording |
 | 6 | Renewals | the book | sweep at ≤120 days; rungs due; **NOTIFY CSR 5 at 45 days**; remarket fork; lapsed → escalate | none needed |
-| 7 | Claims | FNOL | policy in force on date of loss; URGENT (injury or ≥ $10k); late notice (>30 days); ACORD 1/2/3 FNOL draft; NOTIFY CSR 6, 2, 8 | intake from a phone note |
+| 7 | Claims | FNOL | policy in force on date of loss; URGENT (injury, ≥ $10k or amount unknown); late notice (>30 days); ACORD 1/2/3 FNOL draft; NOTIFY CSR 6, 2, 8 | intake from a phone note |
 | 8 | Records | the database | the **only writer**: masked account, FEIN as a hash, dedup FEIN → name+ZIP, append-only events (DB triggers) | reconcile conflicts for the AE |
 | 9 | Dec pages | what coverage says | limit shortfalls (with umbrella check), AI/WOS/PNC endorsement presence by ISO form number or phrase, claims-made flag; missing dec → request, never "looks fine" | PDF → structured dec page |
 | 10 | Exclusions | what coverage removes | review prompts by operation (landscaper: pollution, snow; contractor: residential, action-over, subcontractor; restaurant: assault & battery, liquor) and by loss facts; residential exclusion on a residential COI → CRITICAL | read the actual form wording |
@@ -126,7 +126,7 @@ confirmation.
 the issued forms (essential) → R-P3 client request *if* anything is outstanding. No dec page yet → CSR 9 transcribes it first.
 
 **CLAIM:** no policy on the date of loss → AE as a coverage question (the client is never told "not
-covered") · injury or ≥ $10k → URGENT · reported >30 days late → late-notice flag · otherwise FNOL draft.
+covered") · injury, ≥ $10k or amount unknown → URGENT · reported >30 days late → late-notice flag · otherwise FNOL draft.
 
 ## 4. Stop-limiters
 

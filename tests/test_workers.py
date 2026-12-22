@@ -53,7 +53,7 @@ class LossRuns(unittest.TestCase):
         r, _ = run(lossruns.run, ticket("quote.json"))
         self.assertIsNone(r["findings"]["loss_summary"]["AUTO"]["loss_ratio"])   # one term of premium, five of losses
         self.assertEqual(r["findings"]["loss_summary"]["AUTO"]["incurred"], 31200.0)
-        self.assertEqual(len(r["findings"]["large_losses"]), 1)
+        self.assertEqual([(x["line"], x["incurred"]) for x in r["findings"]["large_losses"]], [("GL", 18500.0), ("AUTO", 31200.0)])
 
     def test_loss_ratio_computed_when_premium_covers_window(self):
         def f(t):
@@ -64,6 +64,19 @@ class LossRuns(unittest.TestCase):
         r, _ = run(lossruns.run, edit(ticket("quote.json"), f))
         earned = 4 * 20000 + 21600 * 327 / 365            # current term 2025-11-20 -> as of 2026-10-13: 327 of 365 days earned
         self.assertEqual(r["findings"]["loss_summary"]["AUTO"]["loss_ratio"], round(31200 / earned, 3))
+
+    def test_large_loss_goes_to_the_ae_with_a_lower_limit_for_auto(self):
+        for line, amount, sent in (("GL", 9_999, False), ("GL", 10_000, True), ("AUTO", 999, False), ("AUTO", 1_000, True)):
+            with self.subTest(line=line, amount=amount):
+                def f(t):
+                    for lr in t["account"]["loss_runs"]:
+                        lr["claims"] = []
+                    lr = next(x for x in t["account"]["loss_runs"] if x["line"] == line)
+                    lr["claims"] = [{"date_of_loss": "2026-03-01", "description": "Sample loss", "status": "CLOSED",
+                                     "paid": amount - 1, "reserved": 1}]
+                r, _ = run(lossruns.run, edit(ticket("quote.json"), f))
+                self.assertEqual(bool(r["escalate"]), sent)
+                self.assertNotEqual(r["status"], "escalate")      # the AE sees it; the ticket keeps moving
 
     def test_new_venture_orders_nothing(self):
         def f(t):
@@ -243,8 +256,8 @@ class RenewalsAndClaims(unittest.TestCase):
         self.assertEqual(r["drafts"][0]["release_tool"], "file_claim")
         self.assertEqual({m["to"] for m in r["messages"]}, {"CSR6", "CSR2", "CSR8"})
 
-    def test_claim_of_10k_or_more_is_urgent_without_injury(self):
-        for amount, want in ((9_999, "ROUTINE"), (10_000, "URGENT")):
+    def test_claim_of_10k_or_more_or_unknown_is_urgent_without_injury(self):
+        for amount, want in ((9_999, "ROUTINE"), (10_000, "URGENT"), (0, "ROUTINE"), (None, "URGENT")):
             with self.subTest(amount):
                 t = edit(ticket("claim.json"), lambda t: t["request"].update(injury=False, estimated_amount=amount))
                 r, _ = run(claimsdesk.run, t)

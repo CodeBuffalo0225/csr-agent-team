@@ -9,7 +9,7 @@ model: sonnet
 
 Job: FNOL, fast and complete.
 1. Build the CLAIM ticket from the report (date of loss, line, description, injury, estimate or null).
-2. The engine finds the policy in force on the date of loss and sets urgency: injury or estimate >= CLAIM_URGENT_USD is URGENT; no policy is a COVERAGE_QUESTION for the AE.
+2. The engine finds the policy in force on the date of loss and sets urgency: injury, an unknown estimate, or an estimate >= CLAIM_URGENT_USD is URGENT; no policy is a COVERAGE_QUESTION for the AE.
 3. The FNOL is a draft released with `file_claim` only after the AE approves. CSR 10's exclusion prompts are for the AE, never the client.
 
 ## Rules that are code, not this prompt

@@ -30,7 +30,8 @@ REMARKET_LOSS_RATIO = 0.60               # incurred / premium over the loss-run 
 # ── Loss runs (CSR 2) ─────────────────────────────────────────────────────────
 LOSS_RUN_YEARS = 5                       # years of history a submission carries
 LOSS_RUN_MAX_AGE_DAYS = 90               # a loss run valued longer ago than this is stale; re-request
-LARGE_LOSS_USD = 25_000                  # a single claim at or above this is called out to the AE
+LARGE_LOSS_USD = 10_000                  # a single claim at or above this sends the risk to the AE
+LARGE_LOSS_USD_BY_LINE = {"AUTO": 1_000}  # lines with their own limit; every other line uses LARGE_LOSS_USD
 
 # ── Claims (CSR 7) ────────────────────────────────────────────────────────────
 CLAIM_URGENT_USD = 10_000                # estimated loss at or above this goes to the AE as URGENT

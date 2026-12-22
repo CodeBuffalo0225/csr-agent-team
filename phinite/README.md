@@ -9,7 +9,7 @@ submitted. Tested with sample data in Phinite's DEV environment only. Not deploy
 | `coi_check.py` | `COI_Check` | v1 | Certificate request gates |
 | `csr_router.py` | `CSR_Router` | v1 | Four CSR desks, licence gate, stop-limiter, AE decisions. Not in a graph yet |
 | `ams_intake.py` | `AMS_Intake` | v1 | HawkSoft, Applied Epic or AMS360 record to underwriting facts |
-| `underwriting.py` | `Underwriting` | v2 | Low-risk limits, carrier fit, retail or wholesale, ACORD forms |
+| `underwriting.py` | `Underwriting` | v3 | Low-risk limits, carrier fit, retail or wholesale, ACORD forms |
 | `ams_note.py` | `AMS_Note` | v1 | Drafts the note and task for the client's file |
 
 ## Underwriting graph
@@ -36,7 +36,7 @@ two capture variables, pick them in Jev, then delete the agent.
 
 ### Rules
 
-- Low risk: at least 3 years in business, no more than 2 claims in 5 years, largest loss under $10,000, loss ratio
+- Low risk: at least 3 years in business, no more than 2 claims in 5 years, largest loss under $10,000 (commercial auto: under $1,000), loss ratio
   under 60%, and no open claim, non-renewal, lapse or mixed use. Anything unknown is not low risk.
 - Jev can send a risk to the AE. It can never clear one the limits stopped.
 - If Jev does not confirm the class, no route or carrier is suggested until the AE corrects or confirms it. Set

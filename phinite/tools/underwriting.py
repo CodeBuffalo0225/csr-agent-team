@@ -26,6 +26,7 @@ RULES = {
     "largest_loss_usd": 10_000,          # a loss of this much or more is not low risk
     "max_loss_ratio": 0.60,
 }
+LARGEST_LOSS_USD_BY_LINE = {"AUTO": 1_000}   # commercial auto has a lower limit; other lines use largest_loss_usd
 JEV_MIN_CONFIDENCE = 0.8                 # raised from 0.7 on Dec 22 2026; changeable; keep it equal to the Jev block's own setting
 WHOLESALE_ONLY_NAICS = ()                # class prefixes that always go to wholesale; the agency fills this in
 # Required forms by line, from csr-agent-team intake.py. "SUPPLEMENTAL" is the carrier's own application.
@@ -73,10 +74,10 @@ def _key(name):
 
 def risk_level(r):
     """LOW only when every fact is known and inside the limits. Returns (level, reasons)."""
-    why = []
+    why, cap = [], LARGEST_LOSS_USD_BY_LINE.get(r.get("line"), RULES["largest_loss_usd"])
     checks = (("years_in_business", lambda v: v >= RULES["min_years_in_business"], f"under {RULES['min_years_in_business']} years in business"),
               ("claims_5yr", lambda v: v <= RULES["max_claims_5yr"], f"more than {RULES['max_claims_5yr']} claims in 5 years"),
-              ("largest_loss", lambda v: v < RULES["largest_loss_usd"], f"a loss of ${RULES['largest_loss_usd']:,} or more"),
+              ("largest_loss", lambda v: v < cap, f"a loss of ${cap:,} or more"),
               ("loss_ratio", lambda v: v < RULES["max_loss_ratio"], f"loss ratio at or above {RULES['max_loss_ratio']:.0%}"))
     for field, good, msg in checks:
         if not _num(r.get(field)):

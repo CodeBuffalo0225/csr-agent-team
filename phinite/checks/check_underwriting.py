@@ -18,7 +18,10 @@ f=lambda r=None,cs=CS,d=(),ch=None,fm=FM,j=J:U.decide({**R,**(r or {})},cs,list(
 x=f(); ok(x["status"]=="ready_for_ae_signoff" and [c["carrier"] for c in x["retail_carriers"]]==["Sample Beta","Sample Alpha"],x); print(x)
 for k,v in dict(years_in_business=2,claims_5yr=3,largest_loss=10000,loss_ratio=.6,open_claims=True,nonrenewed_or_cancelled=True,coverage_lapse=True,mixed_use=True).items():
     ok(f({k:v})["rule"]=="U-2",k); ok(f({k:None})["rule"]=="U-2",k)
-ok(f({"largest_loss":9999})["rule"]=="U-1"); ok(f({"loss_ratio":True})["rule"]=="U-2")
+ok(f({"largest_loss":9999})["rule"]=="U-1");
+AF=[dict(form=x,complete=True,signed_by_applicant=True) for x in U.ACORD_BY_LINE["AUTO"]]; AC=[C("Sample Beta",line="AUTO")]
+ok(f({"line":"AUTO","largest_loss":999},cs=AC,fm=AF)["rule"]=="U-1"); z=f({"line":"AUTO","largest_loss":1000},cs=AC,fm=AF); ok(z["rule"]=="U-2" and z["risk_reasons"]==["a loss of $1,000 or more"],z)
+ok(f({"loss_ratio":True})["rule"]=="U-2")
 none=[CS[2],CS[3]]; y=f(cs=none); ok(y["rule"]=="U-3" and y["suggested_route"]=="WHOLESALE" and y["surplus_lines"]["still_needed"]==3)
 W=dict(route="WHOLESALE",wholesaler="Sample Wholesale",paper="surplus"); three=[dec("X"),dec("Y"),dec("Z")]
 ok(f(cs=none,ch=W)["status"]=="halted"); ok(f(cs=none,d=three,ch=W)["status"]=="ready_for_ae_signoff"); ok(f(cs=none,ch={**W,"paper":"admitted"})["status"]=="ready_for_ae_signoff")

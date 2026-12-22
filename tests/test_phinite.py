@@ -28,6 +28,8 @@ class PhiniteTools(unittest.TestCase):
         self.assertEqual(underwriting.AM_BEST, thresholds.AM_BEST_ORDER)
         self.assertEqual(underwriting.AM_BEST_FLOOR, thresholds.AM_BEST_FLOOR)
         self.assertEqual(underwriting.APPETITE_MAX_AGE_DAYS, thresholds.APPETITE_MAX_AGE_DAYS)
+        self.assertEqual(underwriting.RULES["largest_loss_usd"], thresholds.LARGE_LOSS_USD)
+        self.assertEqual(underwriting.LARGEST_LOSS_USD_BY_LINE, thresholds.LARGE_LOSS_USD_BY_LINE)
         self.assertEqual(csr_router.URGENT_LOSS_USD, thresholds.CLAIM_URGENT_USD)
         self.assertEqual(csr_router.MAX_REVISIONS_PER_SPECIALIST, thresholds.MAX_AE_REVISIONS_PER_CSR)
 
