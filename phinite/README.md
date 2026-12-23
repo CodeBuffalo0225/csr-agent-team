@@ -2,7 +2,7 @@
 
 Python tools for the CSR desk's Autonomous graphs on Phinite. Each file in `tools/` is pasted whole into one Phinite
 tool. All of them are if/else code: no model, no network, no database. They draft and route; nothing is sent, bound or
-submitted. Tested with sample data only. CSR Desk 2.0 is deployed to Phinite's DEV environment; nothing is in UAT or PROD.
+submitted. Tested with sample data only. Broker Desk and CSR Desk 2.0 are on Phinite's DEV environment; nothing is in UAT or PROD.
 
 | File | Phinite tool | Version | What it does |
 |---|---|---|---|
@@ -17,7 +17,30 @@ submitted. Tested with sample data only. CSR Desk 2.0 is deployed to Phinite's D
 | `ae_desk.py` | `Account_Executive` | v1 | Desk 2.0 endpoint: AE packet, AE decisions, stop-limiter |
 | `ams_note.py` | `AMS_Note` | v1 | Drafts the note and task for the client's file |
 
-## CSR Desk 2.0 graph
+## Broker Desk graph (current)
+
+```text
+Start -> open_ticket -> Front Desk -+-> CSR 1 Documents ----> COI and ACORD, Dec Pages, Exclusions, Loss Runs ----+
+                        (Email      +-> CSR 2 Renewals ------> Renewal Review, Loss Runs, Policy Check ------------+-> ae_packet -> End
+                         Reader)    +-> CSR 4 Client Service -> Client Service, Claims ----------------------------+
+                                    +-> CSR 3 New Business --> Quote Intake, Loss Runs, Mixed Use -> Jev -> Underwriting -> ae_packet
+```
+
+Four CSR agents, each with child agents, one tool per child. The agents route and explain; the tools decide.
+
+- `open_ticket` picks the desk and lists the child agents that must run. The Front Desk agent only follows it.
+- `ae_packet` checks the work: if a required tool did not run, or answered for another ticket, the ticket halts at the AE.
+- A child agent's note is dropped if it has a figure that is not in the tool's result, or claims coverage or approval.
+- Only a plain status or document question can finish without the AE. One unexpected field or odd word sends it to the AE.
+- The AE always sees the client's own words (`in_their_own_words`), so nothing depends on a word list alone.
+- Certificate wording is matched against an exact list. Any other wording about additional insured, waiver or primary goes
+  to the AE without a draft.
+- A client email never becomes a finished ticket. A person confirms what was read (`confirmed_by`) and sends it back in.
+- Tools: `tools/broker_desk/*.py` (built from `broker_desk/`, run `python3 phinite/broker_desk/build.py`) plus
+  `tools/underwriting.py`. Prompts and wiring: `broker_desk/aura_prompt.md`. Checks: `checks/check_broker_desk.py`.
+- Phinite's Aura makes lookalike tools with a random suffix. Attach the tools whose names match the files exactly.
+
+## CSR Desk 2.0 graph (earlier version)
 
 ```text
 Start -> CSR1 -> CSR2 -> CSR3 -> CSR4 -> Jev -> Underwriting -> Account_Executive -> End
@@ -75,6 +98,9 @@ two capture variables, pick them in Jev, then delete the agent.
 
 ## Known gaps
 
+- Broker Desk has no database: send-back counts come from the caller, an approval code can be used twice, and every
+  packet says "not saved". It has no AE login: name, license number and status are only what the caller sent.
+- Not approved by any regulator. The license rules are the builder's reading and need compliance or counsel sign-off.
 - `WHOLESALE_ONLY_NAICS` is empty and every carrier in `samples/` is made up.
 - `class_confirmed_by_ae` and the router's licence check trust what they are given. They need a real AE login.
 - Limits copied from `thresholds.py` are checked by `tests/test_phinite.py`.
